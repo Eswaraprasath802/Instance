@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Components - Vision UI Dashboard</title>
+  <link rel="icon" type="image/png" href="../assets/img/favicon.png">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/now-ui-dashboard.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <img src="https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=80&h=80&fit=crop" alt="Logo">
+      <div><h3>Vision UI</h3><p style="font-size: 12px; color: var(--text-muted); margin: 0;">Solar Monitoring</p></div>
+    </div>
+    <ul class="nav-menu">
+      <li class="nav-item"><a href="dashboard.html" class="nav-link"><i class="fas fa-th-large"></i><span>Dashboard</span></a></li>
+      <li class="nav-item"><a href="map.html" class="nav-link"><i class="fas fa-map-marked-alt"></i><span>System Map</span></a></li>
+      <li class="nav-item"><a href="tables.html" class="nav-link"><i class="fas fa-table"></i><span>Device List</span></a></li>
+      <li class="nav-item"><a href="notifications.html" class="nav-link"><i class="fas fa-bell"></i><span>Notifications</span></a></li>
+      <li class="nav-item"><a href="icons.html" class="nav-link active"><i class="fas fa-layer-group"></i><span>Components</span></a></li>
+      <li class="nav-item"><a href="typography.html" class="nav-link"><i class="fas fa-font"></i><span>Reports</span></a></li>
+      <li class="nav-item"><a href="user.html" class="nav-link"><i class="fas fa-user"></i><span>User Profile</span></a></li>
+    </ul>
+  </aside>
+
+  <main class="main-content">
+    <nav class="navbar-custom">
+      <div class="navbar-title">
+        <h1><i class="fas fa-layer-group" style="color: var(--primary-orange);"></i> UI Components</h1>
+        <p style="font-size: 14px; color: var(--text-secondary); margin: 0;">Reusable UI elements</p>
+      </div>
+      <div class="navbar-right"><div class="user-avatar"><i class="fas fa-user"></i></div></div>
+    </nav>
+
+    <div class="glass-card" style="padding: 30px; margin-bottom: 30px;">
+      <h3>Buttons</h3>
+      <div style="display: flex; gap: 15px; flex-wrap: wrap; margin-top: 20px;">
+        <button class="btn-primary">Primary Button</button>
+        <button class="btn-outline">Outline Button</button>
+        <button class="btn-primary" disabled>Disabled Button</button>
+      </div>
+    </div>
+
+    <div class="glass-card" style="padding: 30px; margin-bottom: 30px;">
+      <h3>Badges</h3>
+      <div style="display: flex; gap: 15px; flex-wrap: wrap; margin-top: 20px;">
+        <span class="badge badge-success">Success</span>
+        <span class="badge badge-warning">Warning</span>
+        <span class="badge badge-danger">Danger</span>
+        <span class="badge badge-info">Info</span>
+      </div>
+    </div>
+
+    <div class="glass-card" style="padding: 30px;">
+      <h3>Icons</h3>
+      <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); gap: 20px; margin-top: 20px;">
+        <div style="text-align: center;"><i class="fas fa-solar-panel fa-2x" style="color: var(--primary-orange);"></i><p style="font-size: 12px; margin-top: 10px;">Solar Panel</p></div>
+        <div style="text-align: center;"><i class="fas fa-bolt fa-2x" style="color: var(--warm-orange);"></i><p style="font-size: 12px; margin-top: 10px;">Energy</p></div>
+        <div style="text-align: center;"><i class="fas fa-chart-line fa-2x" style="color: #667EEA);"></i><p style="font-size: 12px; margin-top: 10px;">Analytics</p></div>
+        <div style="text-align: center;"><i class="fas fa-battery-three-quarters fa-2x" style="color: #A8E063);"></i><p style="font-size: 12px; margin-top: 10px;">Battery</p></div>
+        <div style="text-align: center;"><i class="fas fa-leaf fa-2x" style="color: #56AB2F);"></i><p style="font-size: 12px; margin-top: 10px;">Eco</p></div>
+        <div style="text-align: center;"><i class="fas fa-cogs fa-2x" style="color: var(--text-secondary);"></i><p style="font-size: 12px; margin-top: 10px;">Settings</p></div>
+      </div>
+    </div>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
