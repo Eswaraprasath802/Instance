@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Upgrade - Vision UI Dashboard</title>
+  <link rel="icon" type="image/png" href="../assets/img/favicon.png">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/now-ui-dashboard.css">
+  <style>
+    .pricing-card {
+      text-align: center;
+      padding: 40px;
+      position: relative;
+      transition: transform 0.3s ease;
+    }
+    .pricing-card:hover { transform: translateY(-10px); }
+    .pricing-card.featured { border: 2px solid var(--primary-orange); }
+    .price { font-size: 48px; font-weight: 700; margin: 20px 0; }
+    .price span { font-size: 24px; color: var(--text-secondary); }
+    .feature-list { list-style: none; padding: 0; margin: 30px 0; text-align: left; }
+    .feature-list li { padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,0.05); }
+    .feature-list li i { color: var(--primary-orange); margin-right: 10px; }
+  </style>
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <img src="https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=80&h=80&fit=crop" alt="Logo">
+      <div><h3>Vision UI</h3><p style="font-size: 12px; color: var(--text-muted); margin: 0;">Solar Monitoring</p></div>
+    </div>
+    <ul class="nav-menu">
+      <li class="nav-item"><a href="dashboard.html" class="nav-link"><i class="fas fa-th-large"></i><span>Dashboard</span></a></li>
+      <li class="nav-item"><a href="map.html" class="nav-link"><i class="fas fa-map-marked-alt"></i><span>System Map</span></a></li>
+      <li class="nav-item"><a href="tables.html" class="nav-link"><i class="fas fa-table"></i><span>Device List</span></a></li>
+      <li class="nav-item"><a href="notifications.html" class="nav-link"><i class="fas fa-bell"></i><span>Notifications</span></a></li>
+      <li class="nav-item"><a href="icons.html" class="nav-link"><i class="fas fa-layer-group"></i><span>Components</span></a></li>
+      <li class="nav-item"><a href="typography.html" class="nav-link"><i class="fas fa-font"></i><span>Reports</span></a></li>
+      <li class="nav-item"><a href="user.html" class="nav-link"><i class="fas fa-user"></i><span>User Profile</span></a></li>
+    </ul>
+  </aside>
+
+  <main class="main-content">
+    <nav class="navbar-custom">
+      <div class="navbar-title">
+        <h1><i class="fas fa-rocket" style="color: var(--primary-orange);"></i> Upgrade Your Plan</h1>
+        <p style="font-size: 14px; color: var(--text-secondary); margin: 0;">Unlock advanced features</p>
+      </div>
+    </nav>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px;">
+      <div class="glass-card pricing-card">
+        <h3>Basic</h3>
+        <div class="price">₹0<span>/month</span></div>
+        <ul class="feature-list">
+          <li><i class="fas fa-check"></i> Up to 10 devices</li>
+          <li><i class="fas fa-check"></i> Basic monitoring</li>
+          <li><i class="fas fa-check"></i> Email support</li>
+          <li><i class="fas fa-check"></i> 7-day data history</li>
+        </ul>
+        <button class="btn-outline" style="width: 100%;">Current Plan</button>
+      </div>
+
+      <div class="glass-card pricing-card featured">
+        <div style="position: absolute; top: -15px; left: 50%; transform: translateX(-50%); background: linear-gradient(135deg, var(--primary-orange), var(--warm-orange)); padding: 8px 20px; border-radius: 20px; font-size: 12px; font-weight: 600;">RECOMMENDED</div>
+        <h3>Professional</h3>
+        <div class="price">₹4,999<span>/month</span></div>
+        <ul class="feature-list">
+          <li><i class="fas fa-check"></i> Up to 50 devices</li>
+          <li><i class="fas fa-check"></i> Advanced analytics</li>
+          <li><i class="fas fa-check"></i> Priority support</li>
+          <li><i class="fas fa-check"></i> 90-day data history</li>
+          <li><i class="fas fa-check"></i> Custom alerts</li>
+          <li><i class="fas fa-check"></i> API access</li>
+        </ul>
+        <button class="btn-primary" style="width: 100%;">Upgrade Now</button>
+      </div>
+
+      <div class="glass-card pricing-card">
+        <h3>Enterprise</h3>
+        <div class="price">₹14,999<span>/month</span></div>
+        <ul class="feature-list">
+          <li><i class="fas fa-check"></i> Unlimited devices</li>
+          <li><i class="fas fa-check"></i> AI-powered insights</li>
+          <li><i class="fas fa-check"></i> 24/7 dedicated support</li>
+          <li><i class="fas fa-check"></i> Unlimited data history</li>
+          <li><i class="fas fa-check"></i> White-label options</li>
+          <li><i class="fas fa-check"></i> Custom integrations</li>
+          <li><i class="fas fa-check"></i> SLA guarantee</li>
+        </ul>
+        <button class="btn-primary" style="width: 100%;">Contact Sales</button>
+      </div>
+    </div>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
