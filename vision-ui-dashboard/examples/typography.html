@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reports - Vision UI Dashboard</title>
+  <link rel="icon" type="image/png" href="../assets/img/favicon.png">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/now-ui-dashboard.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <img src="https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=80&h=80&fit=crop" alt="Logo">
+      <div><h3>Vision UI</h3><p style="font-size: 12px; color: var(--text-muted); margin: 0;">Solar Monitoring</p></div>
+    </div>
+    <ul class="nav-menu">
+      <li class="nav-item"><a href="dashboard.html" class="nav-link"><i class="fas fa-th-large"></i><span>Dashboard</span></a></li>
+      <li class="nav-item"><a href="map.html" class="nav-link"><i class="fas fa-map-marked-alt"></i><span>System Map</span></a></li>
+      <li class="nav-item"><a href="tables.html" class="nav-link"><i class="fas fa-table"></i><span>Device List</span></a></li>
+      <li class="nav-item"><a href="notifications.html" class="nav-link"><i class="fas fa-bell"></i><span>Notifications</span></a></li>
+      <li class="nav-item"><a href="icons.html" class="nav-link"><i class="fas fa-layer-group"></i><span>Components</span></a></li>
+      <li class="nav-item"><a href="typography.html" class="nav-link active"><i class="fas fa-font"></i><span>Reports</span></a></li>
+      <li class="nav-item"><a href="user.html" class="nav-link"><i class="fas fa-user"></i><span>User Profile</span></a></li>
+    </ul>
+  </aside>
+
+  <main class="main-content">
+    <nav class="navbar-custom">
+      <div class="navbar-title">
+        <h1><i class="fas fa-file-alt" style="color: var(--primary-orange);"></i> System Reports</h1>
+        <p style="font-size: 14px; color: var(--text-secondary); margin: 0;">Performance analytics and insights</p>
+      </div>
+      <div class="navbar-right">
+        <button class="btn-primary"><i class="fas fa-download"></i> Export Report</button>
+        <div class="user-avatar"><i class="fas fa-user"></i></div>
+      </div>
+    </nav>
+
+    <div class="stats-row">
+      <div class="glass-card stat-card">
+        <div class="stat-header">
+          <div class="stat-info"><h4>Monthly Energy</h4><div class="stat-value">3,847 kWh</div></div>
+          <div class="stat-icon orange"><i class="fas fa-bolt"></i></div>
+        </div>
+        <div class="stat-footer"><span class="stat-change positive"><i class="fas fa-arrow-up"></i> 18.2%</span><span>vs last month</span></div>
+      </div>
+      <div class="glass-card stat-card">
+        <div class="stat-header">
+          <div class="stat-info"><h4>Revenue</h4><div class="stat-value">₹3,45,890</div></div>
+          <div class="stat-icon green"><i class="fas fa-rupee-sign"></i></div>
+        </div>
+        <div class="stat-footer"><span class="stat-change positive"><i class="fas fa-arrow-up"></i> 12.5%</span><span>vs last month</span></div>
+      </div>
+      <div class="glass-card stat-card">
+        <div class="stat-header">
+          <div class="stat-info"><h4>Avg Efficiency</h4><div class="stat-value">95.8%</div></div>
+          <div class="stat-icon blue"><i class="fas fa-check-circle"></i></div>
+        </div>
+        <div class="stat-footer"><span class="badge badge-success">Excellent</span></div>
+      </div>
+      <div class="glass-card stat-card">
+        <div class="stat-header">
+          <div class="stat-info"><h4>CO₂ Saved</h4><div class="stat-value">2,693 kg</div></div>
+          <div class="stat-icon green"><i class="fas fa-leaf"></i></div>
+        </div>
+        <div class="stat-footer"><span style="color: var(--text-secondary);">135 trees equivalent</span></div>
+      </div>
+    </div>
+
+    <div class="glass-card" style="padding: 30px; margin-bottom: 30px;">
+      <h3>Report Summary - December 2024</h3>
+      <div style="margin-top: 20px; line-height: 1.8; color: var(--text-secondary);">
+        <p><strong style="color: var(--text-primary);">System Performance:</strong> The solar inverter system performed exceptionally well this month with a 95.8% average efficiency rating across all 24 devices. Total energy generation reached 3,847 kWh, marking an 18.2% increase compared to the previous month.</p>
+        
+        <p><strong style="color: var(--text-primary);">Key Highlights:</strong></p>
+        <ul>
+          <li>Record daily generation of 187 kWh achieved on December 15th</li>
+          <li>99.7% system uptime maintained throughout the month</li>
+          <li>All scheduled maintenance completed on time</li>
+          <li>Zero critical failures or extended downtime events</li>
+        </ul>
+        
+        <p><strong style="color: var(--text-primary);">Environmental Impact:</strong> This month's generation prevented 2,693 kg of CO₂ emissions, equivalent to planting approximately 135 trees. Year-to-date environmental savings continue to exceed projections.</p>
+        
+        <p><strong style="color: var(--text-primary);">Financial Performance:</strong> Revenue generation totaled ₹3,45,890, representing a 12.5% increase month-over-month. Return on investment tracking remains on schedule.</p>
+      </div>
+    </div>
+
+    <div class="glass-card table-card">
+      <div class="chart-header">
+        <h3>Top Performing Devices</h3>
+        <p>Best efficiency ratings this month</p>
+      </div>
+      <div class="table-responsive">
+        <table>
+          <thead>
+            <tr><th>Rank</th><th>Device ID</th><th>Location</th><th>Avg Efficiency</th><th>Energy Generated</th><th>Uptime</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>#1</strong></td><td>INV-008</td><td>Field Installation 1</td><td>98.3%</td><td>324 kWh</td><td>100%</td></tr>
+            <tr><td><strong>#2</strong></td><td>INV-005</td><td>Building C - East</td><td>97.1%</td><td>312 kWh</td><td>100%</td></tr>
+            <tr><td><strong>#3</strong></td><td>INV-001</td><td>Building A - Rooftop</td><td>96.2%</td><td>298 kWh</td><td>99.8%</td></tr>
+            <tr><td><strong>#4</strong></td><td>INV-006</td><td>Building C - West</td><td>95.6%</td><td>289 kWh</td><td>99.9%</td></tr>
+            <tr><td><strong>#5</strong></td><td>INV-002</td><td>Building B - Rooftop</td><td>94.8%</td><td>276 kWh</td><td>99.7%</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
