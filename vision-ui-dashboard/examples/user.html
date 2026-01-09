@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>User Profile - Vision UI Dashboard</title>
+  
+  <link rel="icon" type="image/png" href="../assets/img/favicon.png">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/now-ui-dashboard.css">
+  
+  <style>
+    .profile-header {
+      background: linear-gradient(135deg, var(--primary-orange), var(--warm-orange));
+      padding: 40px;
+      border-radius: 20px;
+      margin-bottom: 30px;
+      display: flex;
+      align-items: center;
+      gap: 30px;
+    }
+    
+    .profile-avatar-large {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      border: 4px solid white;
+      object-fit: cover;
+    }
+    
+    .profile-info h2 {
+      font-size: 32px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    
+    .profile-info p {
+      font-size: 16px;
+      opacity: 0.9;
+      margin-bottom: 20px;
+    }
+    
+    .profile-stats {
+      display: flex;
+      gap: 30px;
+    }
+    
+    .profile-stat-item {
+      display: flex;
+      flex-direction: column;
+    }
+    
+    .profile-stat-value {
+      font-size: 24px;
+      font-weight: 700;
+    }
+    
+    .profile-stat-label {
+      font-size: 13px;
+      opacity: 0.8;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    
+    .settings-section {
+      margin-bottom: 30px;
+    }
+    
+    .settings-section h3 {
+      font-size: 20px;
+      font-weight: 600;
+      margin-bottom: 20px;
+      padding-bottom: 15px;
+      border-bottom: 1px solid var(--glass-border);
+    }
+    
+    .setting-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+    
+    .setting-item:last-child {
+      border-bottom: none;
+    }
+    
+    .setting-info h4 {
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 5px;
+    }
+    
+    .setting-info p {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin: 0;
+    }
+    
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 50px;
+      height: 26px;
+    }
+    
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+    
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: rgba(255, 255, 255, 0.1);
+      transition: .4s;
+      border-radius: 34px;
+    }
+    
+    .slider:before {
+      position: absolute;
+      content: "";
+      height: 20px;
+      width: 20px;
+      left: 3px;
+      bottom: 3px;
+      background-color: white;
+      transition: .4s;
+      border-radius: 50%;
+    }
+    
+    input:checked + .slider {
+      background: linear-gradient(135deg, var(--primary-orange), var(--warm-orange));
+    }
+    
+    input:checked + .slider:before {
+      transform: translateX(24px);
+    }
+  </style>
+</head>
+<body>
+
+  <img src="https://images.unsplash.com/photo-1657641898365-48ae7d64e676?w=300&h=300&fit=crop" 
+       alt="Robot" class="robot-decoration top-right">
+  <img src="https://images.unsplash.com/photo-1657642119697-6a70dc74c03d?w=300&h=300&fit=crop" 
+       alt="Robot" class="robot-decoration bottom-left">
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <img src="https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=80&h=80&fit=crop" alt="Logo">
+      <div>
+        <h3>Vision UI</h3>
+        <p style="font-size: 12px; color: var(--text-muted); margin: 0;">Solar Monitoring</p>
+      </div>
+    </div>
+    
+    <ul class="nav-menu">
+      <li class="nav-item">
+        <a href="dashboard.html" class="nav-link">
+          <i class="fas fa-th-large"></i>
+          <span>Dashboard</span>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a href="map.html" class="nav-link">
+          <i class="fas fa-map-marked-alt"></i>
+          <span>System Map</span>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a href="tables.html" class="nav-link">
+          <i class="fas fa-table"></i>
+          <span>Device List</span>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a href="notifications.html" class="nav-link">
+          <i class="fas fa-bell"></i>
+          <span>Notifications</span>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a href="icons.html" class="nav-link">
+          <i class="fas fa-layer-group"></i>
+          <span>Components</span>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a href="typography.html" class="nav-link">
+          <i class="fas fa-font"></i>
+          <span>Reports</span>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a href="user.html" class="nav-link active">
+          <i class="fas fa-user"></i>
+          <span>User Profile</span>
+        </a>
+      </li>
+    </ul>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    
+    <!-- Navbar -->
+    <nav class="navbar-custom">
+      <div class="navbar-title">
+        <h1><i class="fas fa-user" style="color: var(--primary-orange);"></i> User Profile</h1>
+        <p style="font-size: 14px; color: var(--text-secondary); margin: 0;">Manage your account settings</p>
+      </div>
+      
+      <div class="navbar-right">
+        <button class="btn-primary">
+          <i class="fas fa-save"></i> Save Changes
+        </button>
+        
+        <div class="user-avatar">
+          <i class="fas fa-user"></i>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Profile Header -->
+    <div class="glass-card profile-header">
+      <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=240&h=240&fit=crop" 
+           alt="Profile" class="profile-avatar-large">
+      <div class="profile-info">
+        <h2>Eswaraprasath D</h2>
+        <p><i class="fas fa-envelope"></i> eswaraprasath@example.com · <i class="fas fa-briefcase"></i> System Administrator</p>
+        <div class="profile-stats">
+          <div class="profile-stat-item">
+            <span class="profile-stat-value">24</span>
+            <span class="profile-stat-label">Devices</span>
+          </div>
+          <div class="profile-stat-item">
+            <span class="profile-stat-value">1.25 MW</span>
+            <span class="profile-stat-label">Total Capacity</span>
+          </div>
+          <div class="profile-stat-item">
+            <span class="profile-stat-value">99.7%</span>
+            <span class="profile-stat-label">Uptime</span>
+          </div>
+          <div class="profile-stat-item">
+            <span class="profile-stat-value">186 Days</span>
+            <span class="profile-stat-label">Member Since</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px;">
+      
+      <!-- Account Settings -->
+      <div class="glass-card" style="padding: 30px;">
+        <div class="settings-section">
+          <h3>Account Information</h3>
+          
+          <div class="form-group" style="margin-bottom: 20px;">
+            <label class="form-label" style="font-size: 14px; font-weight: 600; margin-bottom: 10px; display: block;">Full Name</label>
+            <input type="text" class="form-control" value="Eswaraprasath D" 
+                   style="background: rgba(255, 255, 255, 0.05); border: 1px solid var(--glass-border); border-radius: 12px; padding: 12px 16px; color: var(--text-primary); font-size: 14px; width: 100%;">
+          </div>
+          
+          <div class="form-group" style="margin-bottom: 20px;">
+            <label class="form-label" style="font-size: 14px; font-weight: 600; margin-bottom: 10px; display: block;">Email Address</label>
+            <input type="email" class="form-control" value="eswaraprasath@example.com" 
+                   style="background: rgba(255, 255, 255, 0.05); border: 1px solid var(--glass-border); border-radius: 12px; padding: 12px 16px; color: var(--text-primary); font-size: 14px; width: 100%;">
+          </div>
+          
+          <div class="form-group" style="margin-bottom: 20px;">
+            <label class="form-label" style="font-size: 14px; font-weight: 600; margin-bottom: 10px; display: block;">Phone Number</label>
+            <input type="tel" class="form-control" value="+91 98765 43210" 
+                   style="background: rgba(255, 255, 255, 0.05); border: 1px solid var(--glass-border); border-radius: 12px; padding: 12px 16px; color: var(--text-primary); font-size: 14px; width: 100%;">
+          </div>
+          
+          <div class="form-group">
+            <label class="form-label" style="font-size: 14px; font-weight: 600; margin-bottom: 10px; display: block;">Organization</label>
+            <input type="text" class="form-control" value="Solar Energy Solutions Pvt Ltd" 
+                   style="background: rgba(255, 255, 255, 0.05); border: 1px solid var(--glass-border); border-radius: 12px; padding: 12px 16px; color: var(--text-primary); font-size: 14px; width: 100%;">
+          </div>
+        </div>
+      </div>
+
+      <!-- Security Settings -->
+      <div class="glass-card" style="padding: 30px;">
+        <div class="settings-section">
+          <h3>Security</h3>
+          
+          <div class="setting-item">
+            <div class="setting-info">
+              <h4>Two-Factor Authentication</h4>
+              <p>Add an extra layer of security to your account</p>
+            </div>
+            <label class="switch">
+              <input type="checkbox" checked>
+              <span class="slider"></span>
+            </label>
+          </div>
+          
+          <div class="setting-item">
+            <div class="setting-info">
+              <h4>Session Timeout</h4>
+              <p>Auto-logout after 30 minutes of inactivity</p>
+            </div>
+            <label class="switch">
+              <input type="checkbox" checked>
+              <span class="slider"></span>
+            </label>
+          </div>
+          
+          <div class="setting-item">
+            <div class="setting-info">
+              <h4>Login Alerts</h4>
+              <p>Get notified of new login attempts</p>
+            </div>
+            <label class="switch">
+              <input type="checkbox">
+              <span class="slider"></span>
+            </label>
+          </div>
+          
+          <button class="btn-outline" style="width: 100%; margin-top: 20px;">
+            <i class="fas fa-key"></i> Change Password
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Notification Preferences -->
+    <div class="glass-card" style="padding: 30px; margin-top: 30px;">
+      <div class="settings-section">
+        <h3>Notification Preferences</h3>
+        
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+          <div class="setting-item">
+            <div class="setting-info">
+              <h4>Email Notifications</h4>
+              <p>Receive alerts via email</p>
+            </div>
+            <label class="switch">
+              <input type="checkbox" checked>
+              <span class="slider"></span>
+            </label>
+          </div>
+          
+          <div class="setting-item">
+            <div class="setting-info">
+              <h4>SMS Notifications</h4>
+              <p>Receive critical alerts via SMS</p>
+            </div>
+            <label class="switch">
+              <input type="checkbox">
+              <span class="slider"></span>
+            </label>
+          </div>
+          
+          <div class="setting-item">
+            <div class="setting-info">
+              <h4>System Alerts</h4>
+              <p>Device status and health updates</p>
+            </div>
+            <label class="switch">
+              <input type="checkbox" checked>
+              <span class="slider"></span>
+            </label>
+          </div>
+          
+          <div class="setting-item">
+            <div class="setting-info">
+              <h4>Performance Reports</h4>
+              <p>Daily and weekly summaries</p>
+            </div>
+            <label class="switch">
+              <input type="checkbox" checked>
+              <span class="slider"></span>
+            </label>
+          </div>
+          
+          <div class="setting-item">
+            <div class="setting-info">
+              <h4>Maintenance Reminders</h4>
+              <p>Scheduled maintenance notifications</p>
+            </div>
+            <label class="switch">
+              <input type="checkbox" checked>
+              <span class="slider"></span>
+            </label>
+          </div>
+          
+          <div class="setting-item">
+            <div class="setting-info">
+              <h4>Marketing Updates</h4>
+              <p>Product updates and offers</p>
+            </div>
+            <label class="switch">
+              <input type="checkbox">
+              <span class="slider"></span>
+            </label>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
