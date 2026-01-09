@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>System Map - Vision UI Dashboard</title>
+  
+  <link rel="icon" type="image/png" href="../assets/img/favicon.png">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/now-ui-dashboard.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  
+  <style>
+    #map {
+      height: 600px;
+      border-radius: 20px;
+      overflow: hidden;
+    }
+    
+    .map-marker {
+      width: 40px;
+      height: 40px;
+      background: linear-gradient(135deg, var(--primary-orange), var(--warm-orange));
+      border-radius: 50% 50% 50% 0;
+      transform: rotate(-45deg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 15px rgba(253, 93, 53, 0.5);
+    }
+    
+    .map-marker i {
+      transform: rotate(45deg);
+      color: white;
+      font-size: 18px;
+    }
+    
+    .location-card {
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    
+    .location-card:hover {
+      transform: translateX(10px);
+    }
+  </style>
+</head>
+<body>
+
+  <img src="https://images.unsplash.com/photo-1657641898365-48ae7d64e676?w=300&h=300&fit=crop" alt="Robot" class="robot-decoration top-right">
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <img src="https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=80&h=80&fit=crop" alt="Logo">
+      <div>
+        <h3>Vision UI</h3>
+        <p style="font-size: 12px; color: var(--text-muted); margin: 0;">Solar Monitoring</p>
+      </div>
+    </div>
+    
+    <ul class="nav-menu">
+      <li class="nav-item"><a href="dashboard.html" class="nav-link"><i class="fas fa-th-large"></i><span>Dashboard</span></a></li>
+      <li class="nav-item"><a href="map.html" class="nav-link active"><i class="fas fa-map-marked-alt"></i><span>System Map</span></a></li>
+      <li class="nav-item"><a href="tables.html" class="nav-link"><i class="fas fa-table"></i><span>Device List</span></a></li>
+      <li class="nav-item"><a href="notifications.html" class="nav-link"><i class="fas fa-bell"></i><span>Notifications</span></a></li>
+      <li class="nav-item"><a href="icons.html" class="nav-link"><i class="fas fa-layer-group"></i><span>Components</span></a></li>
+      <li class="nav-item"><a href="typography.html" class="nav-link"><i class="fas fa-font"></i><span>Reports</span></a></li>
+      <li class="nav-item"><a href="user.html" class="nav-link"><i class="fas fa-user"></i><span>User Profile</span></a></li>
+    </ul>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <nav class="navbar-custom">
+      <div class="navbar-title">
+        <h1><i class="fas fa-map-marked-alt" style="color: var(--primary-orange);"></i> System Map</h1>
+        <p style="font-size: 14px; color: var(--text-secondary); margin: 0;">Geographic view of all installations</p>
+      </div>
+      
+      <div class="navbar-right">
+        <div class="user-avatar"><i class="fas fa-user"></i></div>
+      </div>
+    </nav>
+
+    <div class="glass-card" style="padding: 30px; margin-bottom: 30px;">
+      <h3 style="margin-bottom: 20px;">Installation Locations</h3>
+      <div id="map"></div>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px;">
+      <div class="glass-card location-card" style="padding: 20px;">
+        <h4><i class="fas fa-map-marker-alt" style="color: var(--primary-orange);"></i> Main Campus</h4>
+        <p style="color: var(--text-secondary); margin: 10px 0;">12 Inverters · 600 kW Total</p>
+        <span class="badge badge-success">All Online</span>
+      </div>
+      
+      <div class="glass-card location-card" style="padding: 20px;">
+        <h4><i class="fas fa-map-marker-alt" style="color: var(--warm-orange);"></i> Warehouse District</h4>
+        <p style="color: var(--text-secondary); margin: 10px 0;">8 Inverters · 400 kW Total</p>
+        <span class="badge badge-warning">1 Maintenance</span>
+      </div>
+      
+      <div class="glass-card location-card" style="padding: 20px;">
+        <h4><i class="fas fa-map-marker-alt" style="color: var(--primary-red);"></i> Remote Site A</h4>
+        <p style="color: var(--text-secondary); margin: 10px 0;">4 Inverters · 200 kW Total</p>
+        <span class="badge badge-danger">1 Offline</span>
+      </div>
+    </div>
+
+  </main>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script>
+    // Initialize map
+    var map = L.map('map').setView([11.0168, 76.9558], 13);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 19,
+      attribution: '© OpenStreetMap'
+    }).addTo(map);
+
+    // Add markers
+    const locations = [
+      {lat: 11.0168, lng: 76.9558, name: 'Main Campus', devices: 12},
+      {lat: 11.0268, lng: 76.9658, name: 'Warehouse', devices: 8},
+      {lat: 11.0068, lng: 76.9458, name: 'Remote Site A', devices: 4}
+    ];
+
+    locations.forEach(loc => {
+      L.marker([loc.lat, loc.lng]).addTo(map)
+        .bindPopup(`<b>${loc.name}</b><br>${loc.devices} devices`);
+    });
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
