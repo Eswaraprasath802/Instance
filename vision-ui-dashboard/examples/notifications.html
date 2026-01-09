@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Notifications - Vision UI Dashboard</title>
+  
+  <link rel="icon" type="image/png" href="../assets/img/favicon.png">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/now-ui-dashboard.css">
+  
+  <style>
+    .notification-item {
+      display: flex;
+      gap: 20px;
+      padding: 20px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      transition: background 0.3s ease;
+      cursor: pointer;
+    }
+    
+    .notification-item:hover {
+      background: rgba(255, 255, 255, 0.03);
+    }
+    
+    .notification-item.unread {
+      background: rgba(253, 93, 53, 0.05);
+    }
+    
+    .notification-icon-wrapper {
+      width: 50px;
+      height: 50px;
+      border-radius: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      flex-shrink: 0;
+    }
+    
+    .notification-content {
+      flex: 1;
+    }
+    
+    .notification-title {
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 5px;
+      color: var(--text-primary);
+    }
+    
+    .notification-text {
+      font-size: 14px;
+      color: var(--text-secondary);
+      margin-bottom: 8px;
+    }
+    
+    .notification-time {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+    
+    .notification-actions {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+    
+    .notification-btn {
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 500;
+      border: none;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    
+    .notification-btn-primary {
+      background: linear-gradient(135deg, var(--primary-orange), var(--warm-orange));
+      color: white;
+    }
+    
+    .notification-btn-secondary {
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-secondary);
+    }
+    
+    .notification-tabs {
+      display: flex;
+      gap: 15px;
+      margin-bottom: 25px;
+      border-bottom: 1px solid var(--glass-border);
+    }
+    
+    .notification-tab {
+      padding: 12px 20px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+      transition: all 0.3s ease;
+    }
+    
+    .notification-tab.active {
+      color: var(--primary-orange);
+      border-bottom-color: var(--primary-orange);
+    }
+  </style>
+</head>
+<body>
+
+  <img src="https://images.unsplash.com/photo-1657641898365-48ae7d64e676?w=300&h=300&fit=crop" 
+       alt="Robot" class="robot-decoration top-right">
+  <img src="https://images.unsplash.com/photo-1657642119697-6a70dc74c03d?w=300&h=300&fit=crop" 
+       alt="Robot" class="robot-decoration bottom-left">
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <img src="https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=80&h=80&fit=crop" alt="Logo">
+      <div>
+        <h3>Vision UI</h3>
+        <p style="font-size: 12px; color: var(--text-muted); margin: 0;">Solar Monitoring</p>
+      </div>
+    </div>
+    
+    <ul class="nav-menu">
+      <li class="nav-item">
+        <a href="dashboard.html" class="nav-link">
+          <i class="fas fa-th-large"></i>
+          <span>Dashboard</span>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a href="map.html" class="nav-link">
+          <i class="fas fa-map-marked-alt"></i>
+          <span>System Map</span>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a href="tables.html" class="nav-link">
+          <i class="fas fa-table"></i>
+          <span>Device List</span>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a href="notifications.html" class="nav-link active">
+          <i class="fas fa-bell"></i>
+          <span>Notifications</span>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a href="icons.html" class="nav-link">
+          <i class="fas fa-layer-group"></i>
+          <span>Components</span>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a href="typography.html" class="nav-link">
+          <i class="fas fa-font"></i>
+          <span>Reports</span>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a href="user.html" class="nav-link">
+          <i class="fas fa-user"></i>
+          <span>User Profile</span>
+        </a>
+      </li>
+    </ul>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    
+    <!-- Navbar -->
+    <nav class="navbar-custom">
+      <div class="navbar-title">
+        <h1><i class="fas fa-bell" style="color: var(--primary-orange);"></i> Notifications</h1>
+        <p style="font-size: 14px; color: var(--text-secondary); margin: 0;">System alerts and updates</p>
+      </div>
+      
+      <div class="navbar-right">
+        <button class="btn-primary">
+          <i class="fas fa-check-double"></i> Mark All Read
+        </button>
+        
+        <div class="user-avatar">
+          <i class="fas fa-user"></i>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Stats Summary -->
+    <div class="stats-row">
+      <div class="glass-card stat-card">
+        <div class="stat-header">
+          <div class="stat-info">
+            <h4>Total Alerts</h4>
+            <div class="stat-value">47</div>
+          </div>
+          <div class="stat-icon blue">
+            <i class="fas fa-bell"></i>
+          </div>
+        </div>
+      </div>
+
+      <div class="glass-card stat-card">
+        <div class="stat-header">
+          <div class="stat-info">
+            <h4>Unread</h4>
+            <div class="stat-value" style="color: var(--primary-orange);">12</div>
+          </div>
+          <div class="stat-icon orange">
+            <i class="fas fa-envelope"></i>
+          </div>
+        </div>
+      </div>
+
+      <div class="glass-card stat-card">
+        <div class="stat-header">
+          <div class="stat-info">
+            <h4>Critical</h4>
+            <div class="stat-value" style="color: var(--primary-red);">3</div>
+          </div>
+          <div class="stat-icon red">
+            <i class="fas fa-exclamation-circle"></i>
+          </div>
+        </div>
+      </div>
+
+      <div class="glass-card stat-card">
+        <div class="stat-header">
+          <div class="stat-info">
+            <h4>Today</h4>
+            <div class="stat-value">8</div>
+          </div>
+          <div class="stat-icon green">
+            <i class="fas fa-calendar-day"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Notifications Card -->
+    <div class="glass-card" style="padding: 0; overflow: hidden;">
+      <div style="padding: 25px 25px 0;">
+        <div class="notification-tabs">
+          <div class="notification-tab active" data-tab="all">All Notifications</div>
+          <div class="notification-tab" data-tab="critical">Critical</div>
+          <div class="notification-tab" data-tab="warnings">Warnings</div>
+          <div class="notification-tab" data-tab="info">Info</div>
+        </div>
+      </div>
+      
+      <div id="notificationList">
+        <!-- Critical Notifications -->
+        <div class="notification-item unread" data-category="critical">
+          <div class="notification-icon-wrapper" style="background: linear-gradient(135deg, var(--primary-red), var(--primary-orange));">
+            <i class="fas fa-exclamation-triangle"></i>
+          </div>
+          <div class="notification-content">
+            <div class="notification-title">System Overheating Detected</div>
+            <div class="notification-text">
+              Inverter INV-004 temperature exceeded 75°C. Immediate action required to prevent shutdown.
+            </div>
+            <div class="notification-time">
+              <i class="fas fa-clock"></i> 5 minutes ago
+            </div>
+          </div>
+          <div class="notification-actions">
+            <button class="notification-btn notification-btn-primary">View Details</button>
+            <button class="notification-btn notification-btn-secondary">Dismiss</button>
+          </div>
+        </div>
+
+        <div class="notification-item unread" data-category="critical">
+          <div class="notification-icon-wrapper" style="background: linear-gradient(135deg, var(--primary-red), var(--primary-orange));">
+            <i class="fas fa-plug"></i>
+          </div>
+          <div class="notification-content">
+            <div class="notification-title">Device Offline</div>
+            <div class="notification-text">
+              Inverter INV-012 has gone offline. Last seen 1 hour ago. Check connection immediately.
+            </div>
+            <div class="notification-time">
+              <i class="fas fa-clock"></i> 1 hour ago
+            </div>
+          </div>
+          <div class="notification-actions">
+            <button class="notification-btn notification-btn-primary">Investigate</button>
+            <button class="notification-btn notification-btn-secondary">Dismiss</button>
+          </div>
+        </div>
+
+        <!-- Warning Notifications -->
+        <div class="notification-item unread" data-category="warnings">
+          <div class="notification-icon-wrapper" style="background: linear-gradient(135deg, #FF9F40, var(--warm-orange));">
+            <i class="fas fa-wrench"></i>
+          </div>
+          <div class="notification-content">
+            <div class="notification-title">Maintenance Due Soon</div>
+            <div class="notification-text">
+              Inverter INV-003 is scheduled for maintenance in 2 days. Schedule a technician visit.
+            </div>
+            <div class="notification-time">
+              <i class="fas fa-clock"></i> 3 hours ago
+            </div>
+          </div>
+          <div class="notification-actions">
+            <button class="notification-btn notification-btn-primary">Schedule</button>
+            <button class="notification-btn notification-btn-secondary">Dismiss</button>
+          </div>
+        </div>
+
+        <div class="notification-item" data-category="warnings">
+          <div class="notification-icon-wrapper" style="background: linear-gradient(135deg, #FF9F40, var(--warm-orange));">
+            <i class="fas fa-battery-half"></i>
+          </div>
+          <div class="notification-content">
+            <div class="notification-title">Low Efficiency Alert</div>
+            <div class="notification-text">
+              Inverter INV-007 efficiency dropped to 87.3%. Consider inspection for optimal performance.
+            </div>
+            <div class="notification-time">
+              <i class="fas fa-clock"></i> 5 hours ago
+            </div>
+          </div>
+          <div class="notification-actions">
+            <button class="notification-btn notification-btn-primary">View Report</button>
+            <button class="notification-btn notification-btn-secondary">Dismiss</button>
+          </div>
+        </div>
+
+        <!-- Info Notifications -->
+        <div class="notification-item unread" data-category="info">
+          <div class="notification-icon-wrapper" style="background: linear-gradient(135deg, #667EEA, #764BA2);">
+            <i class="fas fa-chart-line"></i>
+          </div>
+          <div class="notification-content">
+            <div class="notification-title">Record Generation Today</div>
+            <div class="notification-text">
+              Congratulations! Your system generated 1,847 kWh today - a new daily record!
+            </div>
+            <div class="notification-time">
+              <i class="fas fa-clock"></i> 2 hours ago
+            </div>
+          </div>
+          <div class="notification-actions">
+            <button class="notification-btn notification-btn-primary">View Stats</button>
+            <button class="notification-btn notification-btn-secondary">Dismiss</button>
+          </div>
+        </div>
+
+        <div class="notification-item" data-category="info">
+          <div class="notification-icon-wrapper" style="background: linear-gradient(135deg, #A8E063, #56AB2F);">
+            <i class="fas fa-leaf"></i>
+          </div>
+          <div class="notification-content">
+            <div class="notification-title">Environmental Impact Milestone</div>
+            <div class="notification-text">
+              You've saved 2,000 kg of CO₂ emissions this month! Equivalent to planting 100 trees.
+            </div>
+            <div class="notification-time">
+              <i class="fas fa-clock"></i> Yesterday
+            </div>
+          </div>
+          <div class="notification-actions">
+            <button class="notification-btn notification-btn-primary">Share</button>
+            <button class="notification-btn notification-btn-secondary">Dismiss</button>
+          </div>
+        </div>
+
+        <div class="notification-item" data-category="info">
+          <div class="notification-icon-wrapper" style="background: linear-gradient(135deg, #667EEA, #764BA2);">
+            <i class="fas fa-sync-alt"></i>
+          </div>
+          <div class="notification-content">
+            <div class="notification-title">Firmware Update Available</div>
+            <div class="notification-text">
+              New firmware v2.4.1 is available for 8 devices. Includes performance improvements and bug fixes.
+            </div>
+            <div class="notification-time">
+              <i class="fas fa-clock"></i> 2 days ago
+            </div>
+          </div>
+          <div class="notification-actions">
+            <button class="notification-btn notification-btn-primary">Update Now</button>
+            <button class="notification-btn notification-btn-secondary">Later</button>
+          </div>
+        </div>
+
+        <div class="notification-item" data-category="info">
+          <div class="notification-icon-wrapper" style="background: linear-gradient(135deg, var(--primary-orange), var(--warm-orange));">
+            <i class="fas fa-rupee-sign"></i>
+          </div>
+          <div class="notification-content">
+            <div class="notification-title">Monthly Revenue Report Ready</div>
+            <div class="notification-text">
+              Your November revenue report is ready for review. Total earnings: ₹3,45,890.
+            </div>
+            <div class="notification-time">
+              <i class="fas fa-clock"></i> 3 days ago
+            </div>
+          </div>
+          <div class="notification-actions">
+            <button class="notification-btn notification-btn-primary">View Report</button>
+            <button class="notification-btn notification-btn-secondary">Dismiss</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <script>
+    // Tab functionality
+    document.querySelectorAll('.notification-tab').forEach(tab => {
+      tab.addEventListener('click', function() {
+        document.querySelectorAll('.notification-tab').forEach(t => t.classList.remove('active'));
+        this.classList.add('active');
+        
+        const filter = this.dataset.tab;
+        const notifications = document.querySelectorAll('.notification-item');
+        
+        notifications.forEach(notification => {
+          if (filter === 'all') {
+            notification.style.display = '';
+          } else {
+            const category = notification.dataset.category;
+            notification.style.display = category === filter ? '' : 'none';
+          }
+        });
+      });
+    });
+    
+    // Mark as read on click
+    document.querySelectorAll('.notification-item').forEach(item => {
+      item.addEventListener('click', function(e) {
+        if (!e.target.classList.contains('notification-btn')) {
+          this.classList.remove('unread');
+        }
+      });
+    });
+    
+    // Dismiss button
+    document.querySelectorAll('.notification-btn-secondary').forEach(btn => {
+      btn.addEventListener('click', function(e) {
+        e.stopPropagation();
+        this.closest('.notification-item').style.display = 'none';
+      });
+    });
+    
+    // Mark all read
+    document.querySelector('.btn-primary').addEventListener('click', function() {
+      document.querySelectorAll('.notification-item').forEach(item => {
+        item.classList.remove('unread');
+      });
+    });
+  </script>
+  
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
